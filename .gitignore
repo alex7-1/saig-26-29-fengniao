@@ -1,0 +1,14 @@
+node_modules/
+work/cache/
+work/app/public/
+work/app/runtime/
+work/app/res/
+work/app/vendor/*.onnx
+work/app/notices/GPL-3.0-only.txt
+work/app/notices/LGPL-3.0-only.txt
+work/app/notices/onnx-third-party.txt
+*.sqlite*
+*.log
+.env*
+*.key
+__pycache__/

@@ -1,0 +1,8 @@
+/* 原工作台的明暗主题手工部分：切换按钮，以及自动换算顾不到的地方。
+   构建时（tools/build.cjs）接在自动生成的暗色规则后面。 */
+.themebtn{gap:6px;padding:0 8px}
+.themebtn .theme-moon{display:none}
+:root[data-theme=dark] .themebtn .theme-sun{display:none}
+:root[data-theme=dark] .themebtn .theme-moon{display:block}
+.mobile-header .themebtn{min-height:34px}
+:root[data-theme=dark] input,:root[data-theme=dark] textarea,:root[data-theme=dark] select{color-scheme:dark}

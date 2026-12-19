@@ -1,0 +1,233 @@
+/* 绘图工具只作用在工作台控件，画稿和导出物使用原来的样式。 */
+.fn-work, .worker, .home, .homehead {
+ --key-ink:#20262c; --key-lit:#ff6019; --key-mark:#ff702b;
+ --key-line:#bdc4ca; --key-press:#d8dfe5;
+ --alloy:repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 3px),linear-gradient(#fff,#f8f9fa 50%,#e8ebee);
+ --carbon:linear-gradient(165deg,#343b43,#161a1f 85%);
+ --cut:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+}
+.fn-work button .fn-glyph{width:19px;height:19px;flex:none;pointer-events:none}
+.fn-work .brand-group .brand-logo{flex:none}
+.fn-work .topbar .project-meta{min-height:36px;padding:0 4px;justify-content:flex-start}
+.fn-work .desktop.topbar {height:56px;min-height:56px;border-bottom-color:#cdd2d7}
+.fn-work .topbar-actions{gap:12px}
+.fn-work .topbar .view-switch,.fn-work .page-history{
+ display:inline-flex;align-items:center;gap:2px;border:1px solid #b5bdc4;border-radius:6px;padding:2px;
+ background:linear-gradient(#d5d9de,#edf0f3);box-shadow:inset 0 1px 2px #20252c15
+}
+.fn-work .topbar .view-btn{transition:color .12s,background-color .12s;height:34px;padding:0 12px;gap:6px;border-radius:4px;
+ background:var(--alloy);color:#384149;box-shadow:0 1px 1px #23293036;font-size:13px;font-weight:650}
+.fn-work .view-btn .mode-unit{font:700 12px/1 var(--font-mono);letter-spacing:-.4px}
+.fn-work .topbar .view-btn.active,.fn-work .fn-rail .tool-btn.active,.fn-work .angle-btn.active,.fn-work .mobile-inspector-btn{
+ background:var(--carbon);border-color:#171a1f;color:white;box-shadow:inset 0 1px 2px #0005}
+.fn-work .view-btn.active .etch,.fn-work .tool-btn.active .etch,.fn-work .angle-btn.active .etch,.fn-work .mobile-inspector-btn .etch{stroke:var(--key-mark)}
+.fn-work .topbar .view-btn.active .mode-unit{color:#ff985e}
+.fn-work .topbar .view-btn:not(.active):hover{background:#fff;color:#0f151c}
+.fn-work .topbar .view-btn.active:hover{background:#343e48}
+.fn-work .topbar .fn-export{
+ background:linear-gradient(#ff782f,#ff5812 72%,#fc510c);color:#1b1612;
+ position:relative;clip-path:var(--cut);border-radius:4px;box-shadow:inset 0 -3px #bb3900,inset 0 1px #ffae79;
+ height:39px;padding:0 30px 2px 14px;gap:9px;font-size:14px;letter-spacing:1px;font-weight:800;
+}
+.fn-work .topbar .fn-export .fn-glyph{width:22px;height:22px;stroke-width:2}
+.fn-work .topbar .fn-export:after{content:'';position:absolute;right:7px;top:11px;width:11px;height:15px;
+ background:repeating-linear-gradient(110deg,#5b2000 0 1.6px,transparent 1.8px 4px);clip-path:polygon(42% 0,100% 0,58% 100%,0 100%)}
+.fn-work .topbar .fn-export:enabled:hover{color:#100f0d;background:linear-gradient(#ff994d,#ff671f)}
+.fn-work .topbar nav .module-tab{height:36px;border-radius:4px}
+.fn-work .topbar nav .module-tab.active{background:#eef1f4;box-shadow:inset 0 -2px var(--key-ink);color:#141b21}
+.fn-work .module-tab .tab-num{font:600 11px/19px var(--font-mono);width:22px;text-align:center;letter-spacing:-.3px}
+.fn-work .module-tab.active .tab-num{background:var(--key-ink);color:white;clip-path:polygon(0 0,76% 0,100% 25%,100% 100%,0 100%)}
+.fn-work .fn-rail{--toolbar-w:54px;padding:9px 0;background:#f8f9fa;border-color:#cbd1d7}
+.fn-work .stage-pill.fn-tools .tool-btn:focus-visible,.fn-work .fn-rail .tool-btn:focus-visible{outline-offset:-2px}
+.fn-work .fn-rail .tool-divider{display:none}
+.fn-work .fn-rail .tool-group,.fn-work .stage-pill.fn-tools{
+ padding:2px;border-radius:5px;border:1px solid #b9c1c9;background:#d8dee3;gap:1px;box-shadow:0 1px 2px #19253312}
+.fn-work .fn-rail .tool-group{margin:0;flex-shrink:0}
+.fn-work .tool-btn,.fn-work .icon-btn-sm{
+ border-radius:3px;color:var(--key-ink);background:var(--alloy);box-shadow:inset 0 -1px #a5afb8;font-weight:600;
+ width:37px;height:38px;transition:background-color .12s,color .12s
+}
+.fn-work .fn-tools .tool-btn,.fn-work .page-history .tool-btn,.fn-work .icon-btn-sm{width:35px;height:34px}
+.fn-work .icon-btn-sm{border:1px solid #c7cdd2}
+.fn-work .fn-inspector-head-actions .fn-glyph{width:17px;height:17px}
+.fn-work .fn-danger{color:#a0392c}
+.fn-work .fn-tools>.tool-btn:first-child .etch,.fn-work .tool-btn[aria-label="重置视图"] .etch{stroke:#d94600}
+.fn-work .fn-rail .tool-btn[aria-label="添加点位"]{color:#142335;background:linear-gradient(#e0efff,#cbdff6);box-shadow:inset 0 -1px #94b5d8}
+.fn-work .fn-rail .tool-btn[aria-label="添加点位"] .etch{stroke:#0063c4;stroke-width:2.6}
+.fn-work .tool-btn[aria-label="切换网格"][aria-pressed=true]{color:#14599f;background:#e4f1ff;box-shadow:inset 3px 0 #1674dc}
+.fn-work .tool-btn[aria-label="切换网格"][aria-pressed=true] .etch{fill:#2175c7}
+.fn-work .tool-btn:disabled{background:#eef0f2;color:#8f9aa4;box-shadow:none;opacity:1;cursor:not-allowed}
+.fn-work .fn-rail .tool-btn.active:after{position:absolute;content:'';left:2px;height:14px;width:2px;background:#ff722b}
+.fn-work .tool-btn:not(.active):enabled:hover,.fn-work .icon-btn-sm:enabled:hover{background:#fff;color:#055aac;box-shadow:inset 0 0 0 1px #82abcc}
+.fn-work .tool-btn.active:enabled:hover{background:#333e49}
+.fn-work .icon-btn-sm.fn-danger:enabled:hover{background:#af3326;color:white;border-color:#af3326}
+.fn-work .angle-btn{height:32px;gap:3px;background:var(--alloy);border-color:#c6cdd2}
+.fn-work .angle-btn .fn-glyph{width:13px;height:13px}
+.fn-work .angle-btn:not(.active):hover{border-color:#687681;background:white}
+.fn-work .mobile-inspector-btn{height:42px;border-radius:4px;clip-path:var(--cut)}
+.fn-work .points-grid .point-pill{min-height:30px;font-weight:600;border-radius:3px}
+.fn-work .points-grid .point-pill.active{color:#fff;background:#105cba;box-shadow:inset 0 -2px #063d83}
+.fn-work .points-grid .point-pill.active:before{content:'';width:5px;height:5px;border-left:1.5px solid;border-top:1.5px solid;position:absolute;left:3px;top:3px}
+.fn-work .points-grid .point-pill{position:relative}
+.fn-work :is(button,[role=button]):focus-visible,.worker button:focus-visible{outline:2px solid #0466ca;outline-offset:2px}
+.fn-work :is(.tool-btn,.view-btn,.angle-btn,.icon-btn-sm,.point-pill,.module-tab):focus-visible{z-index:2;outline-offset:-2px;outline-color:#076bc5}
+.fn-work :is(.tool-btn,.view-btn,.angle-btn,.point-pill)[aria-pressed=true]:focus-visible{outline-color:#ff8c43}
+.fn-work .topbar .fn-export:focus-visible,.fn-work .mobile-inspector-btn:focus-visible{clip-path:none;outline-offset:2px}
+.fn-work :is(.tool-btn,.icon-btn-sm,.view-btn,.angle-btn,.point-pill,.mat-chip,.mobile-inspector-btn):enabled:active{transform:none;box-shadow:inset 0 2px 3px #07111c52;background-color:var(--key-press);filter:brightness(.91)}
+.fn-work .topbar .fn-export:enabled:active{transform:translateY(1px);box-shadow:inset 0 2px 3px #90280070;background:#f9611b}
+@media(min-width:821px) and (max-width:1260px){
+ .fn-work .desktop.topbar{gap:6px;padding:0 10px}
+ .fn-work .topbar nav .module-tab{padding:0 6px}
+ .fn-work .topbar-actions{gap:7px}
+ .fn-work .topbar .view-btn{padding:0 8px}
+ .fn-work .project-meta{max-width:10vw}
+}
+@media(min-width:821px) and (max-width:1130px){
+ .fn-work .topbar .tab-num,.fn-work .brand-sep,.fn-work .project-meta{display:none}
+ .fn-work .stage-pill:not(.fn-tools) .mono:last-child{display:none}
+}
+@media(max-width:980px){
+ .fn-work .topbar .view-btn .mode-unit{display:none}
+ .fn-work .topbar .view-btn{padding:0 7px;gap:4px}
+ .fn-work .topbar .fn-export{padding:0 20px 2px 9px;gap:5px}
+ .fn-work .topbar .fn-export:after{right:4px}
+}
+@media(max-width:820px){
+ .fn-work .desktop.topbar{gap:6px;padding:6px 10px;height:auto;min-height:0}
+ .fn-work .topbar nav .module-tab{height:34px}
+ .fn-work .topbar .module-nav{height:36px}
+ .fn-work .topbar-actions{gap:6px}
+ .fn-work .topbar .view-btn,.fn-work .page-history .tool-btn{height:36px}
+ .fn-work .topbar .fn-export{height:41px}
+ .fn-work .mini-history{gap:1px;border-left:2px solid #bac4cb;padding-left:1px}
+ .fn-work .fn-rail{gap:4px;padding:0;border:0;background:none;box-shadow:none;bottom:12px}
+ .fn-work .fn-rail .tool-btn{width:clamp(32px,9.3vw,42px);height:39px}
+ .fn-work .fn-tools .tool-btn{width:clamp(33px,9vw,42px);height:37px}
+ .fn-work .stage-pill:not(.fn-tools){padding:6px;gap:4px}
+ .fn-work .mobile-inspector-btn{right:10px;bottom:13px;padding:0 9px;gap:4px}
+ .fn-work .points-grid{max-height:82px}
+ .fn-work .points-grid .point-pill{min-height:37px}
+ .fn-work .angle-btn{font-size:11px;height:37px}
+ .fn-work .fn-inspector-head{min-height:49px;padding:0 12px}
+ .fn-work .icon-btn-sm{width:37px;height:37px}
+ .fn-work .explorer .walk{grid-template-columns:repeat(3,36px);gap:3px}
+ .fn-work .explorer .walk>button,.fn-work .explorer .snap button{min-height:36px}
+ .fn-work .explorer .watermark{bottom:53px}
+ .fn-work .board .heading .actions button .fn-glyph,.fn-work .board .pressbar .actions button .fn-glyph{display:block;width:16px;height:16px}
+ .fn-work .board .heading button{gap:5px}
+ .fn-work .board .pressbar .actions button{gap:5px}
+}
+@media(max-width:490px){
+ .fn-work .stage-pill:not(.fn-tools) .mono{display:none}
+}
+@media(max-width:380px){
+ .fn-work .desktop.topbar{padding:6px;gap:4px}
+ .fn-work .topbar .fn-export{padding:0 9px 2px 7px;gap:4px;letter-spacing:0;font-size:13px}
+ .fn-work .topbar .fn-export:after{display:none}
+ .fn-work .topbar .view-btn{padding:0 5px;font-size:12px;gap:3px}
+ .fn-work .topbar .fn-glyph{width:17px;height:17px}
+ .fn-work .fn-rail{left:5px}
+ .fn-work .fn-rail .tool-btn{width:calc((100vw - 98px)/7)}
+ .fn-work .mobile-inspector-btn{right:5px;padding:0 8px;font-size:12px}
+ .fn-work .mobile-inspector-btn .fn-glyph{display:none}
+ .fn-work .stage-pill:not(.fn-tools){padding:4px}
+ .fn-work .fn-tools .tool-btn{width:calc((100vw - 100px)/6)}
+}
+@media(prefers-reduced-motion:reduce){
+ .fn-work button,.fn-work button *,.fn-work .fn-inspector,.worker button,.home button{transition:none!important;animation:none!important}
+ .fn-work button:active,.worker button:active,.home button:active{transform:none}
+}
+
+/* 业务页用同一组制图按键，危险操作与出件分开。 */
+.fn-work .topbar .take-proof, .fn-work .choices button,
+.fn-work :is(.heading,.pressbar,.quotetabs,.proofcard,.dialogfoot,.site-review,.options,.morefiles,.site-upload) button:not(.primary,.flat,.icon,.proofpicture,[aria-pressed]),
+.worker .actions button:not(.primary,.flat),.homehead .actions button:not(.flat),.home .open,
+.fn-work .explorer :is(.walk,.snap,.lens) button,.fn-work .explorer .views>.icon {
+ border:1px solid var(--key-line);background:var(--alloy);color:var(--key-ink);border-radius:4px;box-shadow:inset 0 -1px #23282e26;
+}
+.fn-work .topbar .take-proof{height:38px;min-height:0;padding:0 10px;gap:6px;min-width:36px;font-weight:600}
+.fn-work .topbar .take-proof:enabled:hover,.fn-work .choices button:enabled:hover,.homehead .actions button:not(.flat):enabled:hover,.home .open:enabled:hover,
+.fn-work.fn-page .board :is(.heading,.pressbar,.proofcard .actions,.quotetabs,.site-review,.options,.morefiles) button:not(.flat,.primary,[aria-pressed]):enabled:hover,
+.fn-work .explorer :is(.walk,.snap,.lens) button:enabled:hover,.fn-work .dialogfoot button:not(.primary):enabled:hover{border-color:#5d7186;background:#fff;color:#0a579c}
+.fn-work .choices button{justify-content:flex-start;gap:9px;min-height:44px;padding-inline:12px}
+.fn-work .choices button .etch{stroke:#0661bb}
+.fn-work :is(.heading,.dialogfoot,.pressbar,.quotetabs,.proofcard .actions,.site-review,.site-upload,.morefiles,.options,.issue) button:not(.icon),.worker button:not(.icon),.homehead .actions button{
+ min-height:36px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding-block:6px;touch-action:manipulation
+}
+.fn-work .fn-tools .tool-btn,.fn-work .fn-rail .tool-btn,.fn-work .view-btn,.fn-work .fn-export,.fn-work .module-tab,.fn-work .mobile-inspector-btn{touch-action:manipulation}
+.fn-work button.primary,.worker button.primary,.home .neworder .start {
+ position:relative;clip-path:var(--cut);border:0;border-radius:4px;background:linear-gradient(#ff792e,#ff5e16 70%,#fe5711);color:#1e150e;
+ box-shadow:inset 0 -2px #c03d03;font-weight:700;letter-spacing:.25px
+}
+.fn-work button.primary:enabled:hover,.worker button.primary:enabled:hover,.home .neworder .start:enabled:hover{background:linear-gradient(#ff944a,#ff6d25);color:#161209}
+.fn-work .board :is(.heading,.proofcard .actions,.pressbar,.site-review,.site-upload) button .fn-glyph{width:17px;height:17px}
+.fn-work .board :is(.heading,.proofcard,.pressbar) button:not(.primary) .fn-glyph .etch,.home .order .icon:not([aria-label*="回收站"]) .etch{stroke:#105db0}
+.fn-work :is(.seg,.preflight,.counts) button{
+ border-radius:3px;background:var(--alloy);border:1px solid #c9cfd4;color:#36414a;font-weight:550;min-height:34px
+}
+.fn-work :is(.seg,.preflight,.counts) button[aria-pressed=true],
+.fn-work .board .seg button[aria-pressed=true]:hover{
+ background:var(--carbon);color:#fff;border-color:#1e272d;box-shadow:inset 0 -3px var(--key-mark)
+}
+.fn-work .seg,.worker .seg{background:#dce1e5;gap:2px;border-radius:5px;border-color:#c3cbd2}
+.fn-work .seg button:not([aria-pressed=true]):enabled:hover{background:white;color:#0b559f}
+.fn-work .fn-inspector .mat-chip{border-radius:3px;box-shadow:inset 0 -1px #1421350d}
+.fn-work .fn-inspector .mat-chip.active{background:#e8f3ff;color:#143e6e;border-color:#2370bf;box-shadow:inset 3px 0 #1674dc}
+.fn-work .site-review button.fn-danger,.fn-work .dialogfoot button.fn-danger,.home .icon:is([aria-label="彻底删除"],[aria-label="移到回收站"]),.fn-work .icon:has(.lucide-trash-2),.fn-work .reel-sections button:has(.lucide-trash-2){color:#a1271d;border-color:#deb8b5;background:#fff7f4}
+.fn-work .board .site-review button.fn-danger:enabled:hover,.fn-work .dialogfoot button.fn-danger:enabled:hover,.home .icon:is([aria-label="彻底删除"],[aria-label="移到回收站"]):enabled:hover,
+.fn-work .icon:has(.lucide-trash-2):enabled:hover,dialog .dialogfoot button.primary.fn-danger{background:#af3025;border-color:#af3025;color:#fff}
+dialog .dialogfoot button.primary.fn-danger:enabled:hover{background:#8d2018}
+.fn-work .explorer .lens{background:#ced5da;border-color:#b3bfc9;gap:1px;padding:2px}
+.fn-work .explorer .lens button.icon{border:0}
+.fn-work .explorer .lens .fn-glyph{width:17px;height:17px}
+.fn-work .explorer .lens button:last-child .etch{stroke:#d64802}
+.fn-work .explorer .walk button,.fn-work .explorer .snap button{border-color:#acb6bd}
+.fn-work button:is(.primary,.take-proof):disabled,.worker button.primary:disabled,.home .neworder .start:disabled{background:#e3e7ea;color:#69747c;box-shadow:inset 0 -2px #bec5cb;opacity:1;cursor:not-allowed}
+.fn-work button:disabled,.worker button:disabled{cursor:not-allowed}
+.fn-work button.primary:focus-visible,.worker button.primary:focus-visible,.home button:focus-visible,.homehead button:focus-visible{clip-path:none;outline:2px solid #076bc5;outline-offset:2px}
+.fn-work :is(.heading,.dialogfoot,.pressbar,.quotetabs,.site-review,.options,.proofcard .actions,.explorer,.choices,.seg,.preflight,.counts) button:enabled:active,
+.fn-work .topbar .take-proof:enabled:active,.worker .actions button:enabled:active,.home .neworder .start:enabled:active{box-shadow:inset 0 2px 3px #101a2852;filter:brightness(.92)}
+.fn-work button:disabled:active{transform:none}
+@media(min-width:821px) and (max-width:1270px),(max-width:434px){
+ .fn-work .topbar .take-proof{padding:0;width:36px}
+}
+@media(min-width:821px) and (max-width:1170px){
+ .fn-work .topbar .tab-num,.fn-work .brand-sep,.fn-work .project-meta{display:none}
+}
+@media(max-width:820px){
+ .fn-work :is(.heading,.dialogfoot,.pressbar,.quotetabs,.proofcard .actions,.site-review,.site-upload,.morefiles,.options,.issue) button:not(.icon),.worker .actions button:not(.icon),.homehead .actions button{min-height:40px}
+ .fn-work .board :is(.seg,.preflight) button,.fn-work .fn-inspector .mat-chip{min-height:38px}
+ .fn-work .topbar .take-proof{height:40px}
+ .fn-work .explorer .lens button.icon{width:35px;min-height:36px}
+ .fn-work .fn-inspector .point-picker{min-height:36px}
+ .fn-work .heading>.actions,.fn-work .pressbar .actions,.fn-work .board .proofcard .actions{gap:6px}
+}
+@media(max-width:460px){
+ .fn-work .board .proofcard .actions button{font-size:12px;padding-inline:8px;gap:5px}
+ .fn-work .topbar-actions{gap:5px}
+ .fn-work .topbar .view-btn{padding:0 6px}
+}
+@media(max-width:395px){
+ .fn-work .topbar .view-btn{padding:0 5px}
+ .fn-work .topbar .fn-export{padding-right:10px}
+ .fn-work .topbar .fn-export:after{display:none}
+}
+@media(max-width:355px){
+ .fn-work .topbar-actions{gap:4px}
+ .fn-work .topbar .fn-export{padding-inline:6px}
+ .fn-work .topbar .view-btn{padding:0 4px;gap:2px}
+ .fn-work .topbar .view-switch{gap:1px}
+ .fn-work .topbar .take-proof{min-width:33px;width:33px}
+ .fn-work .topbar .save-state{display:none}
+ .fn-work .board .heading .actions button{font-size:12px;padding-inline:5px;gap:4px}
+ .fn-work .board .heading .actions button svg:not(.fn-glyph){width:15px;height:15px;display:block}
+ .fn-work .board .heading .actions button .fn-glyph{width:15px;height:15px}
+ .fn-work .topbar .view-btn .fn-glyph{width:16px}
+ .fn-work .topbar nav .module-tab{font-size:12px}
+ .fn-work .board .proofcard .actions button{padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fn-work button:enabled:active,.worker button:enabled:active,.home button:enabled:active,.homehead button:enabled:active{transform:none}
+ .fn-work .artwork-card:hover>svg:first-child{transform:none}
+ .fn-work .topbar .take-proof,.homehead button{transition:none}
+}

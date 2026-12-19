@@ -1,0 +1,29 @@
+/* 明暗主题的手工部分：切换按钮样式，以及自动换算顾不到的地方。
+   构建时（tools/studio.cjs）接在自动生成的暗色规则后面，所以这里的同级规则优先。 */
+
+/* 切换按钮：太阳/月亮跟着 html[data-theme] 显示 */
+button.themebtn{gap:6px;padding:0 10px;background:transparent;border-color:transparent;font-weight:600}
+button.themebtn:enabled:hover{border-color:transparent;color:var(--accent);background:#efeee9}
+.themebtn .theme-moon{display:none}
+:root[data-theme=dark] .themebtn .theme-sun{display:none}
+:root[data-theme=dark] .themebtn .theme-moon{display:block}
+:root[data-theme=dark] button.themebtn:enabled:hover{background:#30302d;color:var(--accent--fg,var(--accent))}
+.fn-work .topbar .themebtn.view-btn{gap:5px}
+.worker header .themebtn{min-height:36px;padding:0 9px;font-size:13px}
+@media(max-width:510px){.homehead .actions .themebtn{padding:0 7px}.homehead .actions .themebtn span{font-size:12px}}
+
+/* 下拉框箭头是写在图里的深灰，暗色下换浅色 */
+:root[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23c9c8c2' stroke-width='1.5'/%3E%3C/svg%3E")}
+
+/* 平面图上的物料块按材质上色（浅色），块内的编号和名称保持深色字 */
+:root[data-theme=dark] .fn-work .plan-item:not(.tiny) .plan-item-name{color:#1d1d1b}
+:root[data-theme=dark] .fn-work .plan-item:not(.tiny) :is(.plan-item-code,.plan-item-dim){color:#4d4d48}
+:root[data-theme=dark] .fn-work .plan-item.selected:not(.tiny) :is(.plan-item-name,.plan-item-code){color:#1767c4}
+
+/* 弹窗遮罩：暗色下压暗而不是泛白 */
+:root[data-theme=dark] dialog::backdrop{background-color:#000000a6}
+/* 未设样式的分组框（策划弹窗「质感要求」）默认是亮边 */
+:root[data-theme=dark] fieldset{border:1px solid #42423e}
+
+/* 日期、数字等原生控件用暗色外观 */
+:root[data-theme=dark] input,:root[data-theme=dark] textarea,:root[data-theme=dark] select{color-scheme:dark}

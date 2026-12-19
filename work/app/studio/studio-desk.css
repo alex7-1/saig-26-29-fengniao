@@ -1,0 +1,189 @@
+/* 展陈工作台，项目配色和交付画稿独立。 */
+.fn-work,.worker{--ink:#111;--dim:#666;--line:#ddd;--wash:#fafafa;--accent:var(--accent-orange);font:13px/1.4 var(--font-sans);color:var(--ink);letter-spacing:normal;-webkit-font-smoothing:antialiased}
+.fn-work{width:100%;isolation:isolate}
+body:has(.fn-edit){overflow:hidden}
+.fn-work :is(button,input,select,textarea):focus-visible,.plan-item:focus-visible,.point-picker:focus-within{outline:2px solid var(--select-stroke);outline-offset:2px}
+.fn-work :is(input,textarea,select):focus{box-shadow:none;border-color:var(--select-stroke)}
+.fn-work button.primary,.worker button.primary{background:var(--accent-orange);border-color:var(--accent-orange);border-radius:var(--r-btn)}
+.fn-work button.primary:enabled:hover,.worker button.primary:enabled:hover,.fn-work .btn-primary:enabled:hover{background:var(--accent-orange-hover);color:white}
+.fn-work :is(.brand-logo,.project-meta,.tool-btn,.icon-btn-sm,.view-btn,.btn-primary,.mobile-inspector-btn,.module-tab){border:0;min-height:0}
+.fn-work :is(.brand-logo,.project-meta,.icon-btn-sm,.tool-btn){padding:0;background:transparent}
+.fn-work .desktop.topbar{padding:0 16px;height:52px;min-height:52px;gap:16px;display:flex;position:sticky;top:0;z-index:30}
+.fn-work .brand-logo{background:none;border-radius:4px;line-height:32px}
+.fn-work .brand-logo img{width:21px;height:21px}
+.fn-work .project-meta{max-width:min(18vw,235px);font-size:13px;font-weight:400}
+.fn-work .project-meta strong{overflow:hidden;text-overflow:ellipsis}
+.fn-work .topbar .module-nav{display:flex;gap:4px;height:100%;overflow:visible}
+.fn-work .topbar nav .module-tab{height:34px;padding:0 12px;font-size:13px;color:var(--ink-sub);border-radius:6px;flex:none}
+.fn-work .topbar nav .module-tab:hover{background:var(--bg-workspace);color:black}
+.fn-work .topbar nav .module-tab.active{background:var(--bg-canvas-outer);color:black}
+.fn-work .topbar nav .module-tab.active:after{display:none}
+.fn-work .topbar .view-btn{background:transparent}
+.fn-work .topbar .view-btn.active,.fn-work .tool-btn.active,.fn-work .angle-btn.active,.fn-work .mobile-inspector-btn:enabled:hover{color:white;background:#000}
+.fn-work .tool-btn:not(.active):enabled:hover,.fn-work .icon-btn-sm:enabled:hover{background:var(--bg-canvas-outer);color:black}
+.fn-work .tool-btn{flex-shrink:0}
+.fn-work .save-state{color:var(--dim);font-size:12px}
+.fn-work .practice-flag{padding:4px 10px;font-size:12px;text-align:center;background:#fdf2df}
+.fn-work .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fn-work .stage-wrap{min-width:0}
+.fn-work .stage-pill{white-space:nowrap;min-width:0}
+.fn-work .stage-pill.fn-tools{padding:2px 4px;gap:1px}
+.fn-tools .tool-btn{width:29px;height:28px}
+.fn-tools .tool-btn svg{width:15px;height:15px}
+.fn-work .in-room>.stage-hud-top{top:64px;left:auto}
+.in-room .stage-pill:first-child{display:none}
+.fn-work .stage-alert{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);z-index:16;max-width:95%;white-space:normal;box-shadow:0 2px 10px #0001}
+.fn-work .in-room .stage-alert{bottom:94px}
+.fn-work .mini-history,.fn-work .panel-shield,.fn-work .fn-fold{display:none}
+.fn-work .fn-rail{overflow-y:auto;scrollbar-width:none;gap:6px}
+.fn-work .fn-rail .tool-divider{margin-bottom:auto;flex-shrink:0}
+.fn-work .fn-rail .fn-history{margin-bottom:auto}
+.fn-work .plan-viewport{cursor:grab;touch-action:none}
+.fn-work .plan-board-wrapper{flex:none;transform-origin:center;transition:none}
+.fn-work .floor-plan{width:100%;height:100%;border:0;outline:2px solid #000}
+.plan-underlay{position:absolute;inset:0;width:100%;height:100%;opacity:.78;pointer-events:none}
+.fn-work .arch-column{transform:none;color:white;display:grid;place-items:center;overflow:hidden;white-space:nowrap;font-size:10px}
+.fn-work .clear-path{background:#efefefab;color:#666;border:1px dashed #aaa}
+.fn-work .entrance-mark{width:22%;bottom:-4px;height:8px;pointer-events:none}
+.fn-work .entrance-label{white-space:nowrap}
+.fn-work .plan-item{padding:0;touch-action:none}
+.fn-work .plan-item.blocked{border-color:var(--accent-orange);outline:1px dashed var(--accent-orange);outline-offset:3px}
+.fn-work .plan-item-front{max-width:60%}
+.fn-work .face-bottom{top:auto;bottom:2px}
+.fn-work .face-right,.fn-work .face-left{width:2px;max-height:60%;height:14px;left:2px;top:50%;transform:translateY(-50%)}
+.fn-work .face-right{left:auto;right:2px}
+.plan-item .point-label{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:96%;gap:1px;line-height:1.15}
+.fn-work .plan-item.tiny .point-label,.fn-work .plan-item.compact .point-label{flex-direction:row;gap:5px;max-width:93%;white-space:nowrap}
+.fn-work .plan-item:is(.tiny,.compact) .plan-item-code{margin:0}
+.fn-work .plan-item.tiny .point-label{position:absolute;max-width:120px;padding:2px 4px;background:#ffffffed;border-radius:3px}
+.fn-work .plan-item.tiny .point-label.on-left{right:calc(100% + 4px)}
+.fn-work .plan-item.tiny .point-label.on-right{left:calc(100% + 4px)}
+.fn-work .plan-item.tiny .point-label.wide-mark{top:calc(100% + 3px);left:50%;right:auto;transform:translateX(-50%)}
+.fn-work .plan-item.selected .plan-item-name{color:var(--select-stroke)}
+.fn-work .is-pan .plan-item{pointer-events:none}
+.fn-work .plan-item::after{content:'';position:absolute;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%)}
+.fn-work .fn-inspector{min-height:0}
+.fn-work .fn-inspector-body{min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.fn-inspector-section,.points-footer,.fn-inspector-head{flex-shrink:0}
+.fn-inspector-title{flex:1}
+.fn-work .point-picker{min-width:0;position:relative;display:flex;align-items:center;gap:5px}
+.fn-work .point-picker>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn-work .point-picker svg{width:14px;height:14px;flex:none}
+.fn-work select.pointchoice{position:absolute;inset:0;width:100%;height:100%;min-height:30px;opacity:0}
+.fn-work .section-label .num{font-family:var(--font-mono);font-weight:400;letter-spacing:0;text-transform:none;text-align:right;max-width:74%;overflow-wrap:anywhere}
+.fn-work .artwork-card{display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%;padding:0}
+.fn-work .artwork-card>svg:first-child,.fn-work .largeart>svg{width:100%!important;height:100%!important;transition:transform .24s}
+.fn-work .artwork-card>svg:first-child{padding-bottom:25px}
+.fn-work .artwork-card .artwork-overlay{background:linear-gradient(to top,#000b,transparent 28%);padding:5px 9px}
+.fn-work .artwork-card:hover>svg:first-child{transform:scale(1.03)}
+.fn-work .art-note{margin-right:auto;white-space:normal;overflow-wrap:anywhere;color:var(--ink-sub)}
+.fn-work .fn-inspector :is(input,select):not([type=range]){min-height:0;height:32px;padding:0 9px;border-radius:3px;font-size:13px}
+.fn-work .fn-inspector select:not(.pointchoice){padding-right:25px}
+.fn-work .dim-grid .field{gap:4px}
+.fn-work .dim-grid .field span{font-size:11px;color:var(--ink-muted);font-weight:400}
+.fn-work .dim-grid.pair{grid-template-columns:1fr 1fr}
+.fn-work .dim-grid .field input[type=number]{height:30px;padding:0 7px;border-color:#bbb;font:12px var(--font-mono)}
+.fn-work :is(.angle-btn,.mat-chip,.point-pill){min-height:0;padding:0}
+.fn-work .range-row input[type=range]{appearance:auto;min-height:0;padding:0;border:0;margin:5px 0}
+.fn-work .mat-chip{padding:7px 8px;justify-content:start;min-height:31px}
+.fn-work .mat-chip.active:hover{border-color:var(--select-stroke);background:var(--bg-selected)}
+.fn-work .points-grid{max-height:112px;overflow-y:auto;scrollbar-width:thin}
+.fn-work .point-pill.active:hover{background:var(--select-stroke)}
+.fn-work .statusbar{white-space:nowrap}
+.fn-work .status-group{min-width:0}
+.fn-work .status-item{overflow:hidden;text-overflow:ellipsis}
+.fn-work .seg,.worker .seg{background:#f3f3f3;border:1px solid #ddd;border-radius:7px;padding:2px;gap:2px}
+.fn-work .seg button{border:0;background:transparent;border-radius:5px;color:#666;font-size:13px;min-height:30px}
+.fn-work .seg button[aria-pressed=true]{color:white;background:#000;font-weight:700;box-shadow:none}
+.fn-work .toast{z-index:120}
+body:has(.fn-work) .toast{z-index:120;bottom:52px;background:#111;border-radius:6px;font-size:13px}
+body:has(.fn-work) .toast.danger{background:#a83117}
+body:has(.fn-work) .busyshade{z-index:85}
+@media(min-width:821px) and (max-width:1220px){
+ .fn-work .desktop.topbar{gap:8px;padding:0 12px}
+ .fn-work .project-meta{max-width:12vw}
+ .fn-work .topbar nav .module-tab{padding:0 7px}
+ .fn-work .topbar-actions{gap:6px}
+ .fn-work .status-group{gap:10px}
+}
+@media(min-width:821px) and (max-width:1080px){
+ .fn-work .topbar .tab-num,.fn-work .brand-sep,.fn-work .project-meta{display:none}
+ .fn-work .topbar nav .module-tab{padding:0 6px}
+ .fn-work .view-btn{padding:0 8px}
+ .fn-work .stage-pill{gap:6px;padding:6px}
+}
+@media(max-width:820px){
+ .fn-work .desktop.topbar{height:auto;min-height:0;padding:8px 12px;gap:8px;flex-shrink:0;flex-wrap:wrap}
+ .fn-work .topbar .module-nav{display:flex;flex:0 0 100%;height:32px;gap:2px}
+ .fn-work .topbar nav .module-tab{height:30px;flex:1 1 0;padding:0 2px;font-size:12px}
+ .fn-work .stage-hud-top{left:10px;right:10px;top:10px;gap:5px}
+ .fn-work .stage-pill{gap:6px;padding:6px 8px;font-size:11px}
+ .fn-work .stage-pill .mono{font-size:10px}
+ .fn-work .fn-tools .tool-btn{width:27px}
+ .fn-work .fn-history{display:none}
+ .fn-work .mini-history{display:flex}
+ .fn-work .plan-viewport{height:calc(100% - 122px);overflow:visible}
+ .fn-work .stage-wrap{padding-bottom:10px}
+ .fn-work .stage-alert{bottom:72px;width:max-content;font-size:12px}
+ .fn-work .plan-item::after{width:38px;height:38px}
+ .fn-work .plan-item.tiny .point-label{padding:3px;gap:2px}
+ .fn-work .plan-item.compact .point-label{flex-direction:column;gap:2px}
+ .fn-work .plan-item.compact .plan-item-name{font-size:10px;font-weight:500;max-width:100%;letter-spacing:-.3px}
+ .fn-work .plan-item.compact .point-label{max-width:100%}
+ .fn-work .plan-item.compact .plan-item-front{opacity:.6}
+ .fn-work .plan-item.compact .plan-item-code{font-size:11px}
+ .fn-work .dim-left{left:-30px}
+ .fn-work .entrance-label{bottom:4px;padding:2px 6px;font-size:10px}
+ .fn-work .plan-item.tiny .point-label.wide-mark{top:calc(100% + 1px)}
+ .fn-work .stage-wrap .stage-alert{z-index:18}
+ .fn-work .fn-inspector:not(.mobile-open){pointer-events:none}
+ .fn-work .fn-inspector:not(.mobile-open) .point-picker{pointer-events:none}
+ .fn-work .plan-item.tiny .plan-item-name{max-width:56px;display:none}
+ .fn-work .plan-item.tiny .plan-item-code{font-size:12px;font-weight:700;color:#111}
+ .fn-work .plan-item.tiny.selected .plan-item-code{color:var(--select-stroke)}
+ .fn-work .fn-rail{overflow:visible;gap:4px;bottom:12px}
+ .fn-work .fn-rail .tool-divider{margin:0}
+ .fn-work .fn-rail .tool-group{gap:2px}
+ .fn-work .fn-rail .tool-btn{width:32px;height:34px}
+ .fn-work .mobile-inspector-btn{bottom:14px;padding:0 11px;gap:4px}
+ .fn-work .panel-shield{display:block;position:fixed;inset:0;height:100%;width:100%;padding:0;z-index:50;background:transparent!important;border:0}
+ .fn-work .fn-inspector{max-height:72dvh;z-index:60}
+ .fn-work .fn-fold{display:flex}
+ .fn-work .fn-inspector .points-footer{padding:9px 16px max(10px,env(safe-area-inset-bottom))}
+ .fn-work .points-grid{max-height:72px}
+ .fn-work .point-pill,.fn-work .angle-btn{height:33px;font-size:13px}
+ .fn-work .fn-inspector .field-input,.fn-work .fn-inspector .dim-grid .field input[type=number]{height:36px;font-size:15px}
+ .fn-work .in-room{padding:0 0 68px}
+ .fn-work .in-room>.stage-hud-top{top:52px}
+ .fn-work .in-room .stage-alert{bottom:153px}
+ .fn-work .fn-rail:has(+.in-room) .tool-divider{display:none}
+ .fn-work .in-room .explorer.fullscreen{z-index:92}
+}
+@media(max-width:420px){
+ .fn-work .stage-pill .mono:last-child{display:none}
+ .fn-work .brand-logo{font-size:15px;gap:5px}
+ .fn-work .topbar-actions{gap:6px}
+ .fn-work .view-btn{padding:0 7px}
+ .fn-work .fn-rail .tool-btn{width:29px}
+ .fn-work .fn-rail .tool-group{gap:1px}
+ .fn-work .statusbar{display:none}
+}
+@media(max-width:355px){
+ .fn-work .desktop.topbar{padding:7px}
+ .fn-work .topbar .btn-primary{padding:0 10px}
+ .fn-work .fn-rail{left:6px}
+ .fn-work .fn-rail .tool-btn{width:26px}
+ .fn-work .mobile-inspector-btn{right:7px;padding:0 7px}
+ .fn-work .fn-tools .tool-btn{width:25px}
+ .fn-work .stage-pill .dot{display:none}
+ .fn-work .stage-pill:first-child{padding-inline:5px}
+ .fn-work .fn-rail .tool-btn{width:26px}
+}
+@media(max-height:530px) and (max-width:820px){
+ .fn-work .desktop.topbar{padding:3px 8px;gap:2px}
+ .fn-work .stage-hud-top{top:4px}
+ .fn-work .plan-viewport{height:calc(100% - 62px)}
+ .fn-work .fn-inspector{max-height:92dvh}
+ .fn-work .points-grid{display:flex}
+ .fn-work .point-pill{min-width:40px}
+}

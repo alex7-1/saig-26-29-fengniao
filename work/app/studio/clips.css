@@ -1,0 +1,56 @@
+.fn-work .topbar .take-proof{background:none;border:0;border-radius:6px;min-width:30px;height:32px;padding:0 6px;gap:5px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fn-work .topbar .take-proof:hover{background:#f1f1f1}
+.fn-work .topbar .take-proof svg{width:16px;height:16px;flex-shrink:0}
+.fn-work .morefiles{gap:7px;display:flex;flex-wrap:wrap}
+.fn-work .morefiles button{padding-inline:7px;min-width:109px}
+.fn-work .morefiles button:first-child{background:#232323;color:white;border-color:#232323}
+.fn-work .fn-clip-dialog{color:#1b1b1b;text-align:left;overscroll-behavior:contain}
+.fn-clip-dialog .still-preview{display:grid;place-items:center;padding:8px;background:#ededed;border-radius:5px;margin-bottom:16px}
+.fn-clip-dialog .still-preview img{max-width:100%;width:auto;max-height:53dvh;display:block;object-fit:contain}
+.fn-clip-dialog .clip-caption{display:flex;flex-direction:column;align-items:stretch;color:#56585a;gap:5px;min-width:0;font-size:12px;letter-spacing:0;font-weight:600;flex:1}
+.fn-clip-dialog .clip-caption input{width:100%;padding:0 10px;height:39px;font-size:14px;color:#191919}
+.fn-clip-dialog .clip-tip,.fn-clip-dialog .clip-intro span{font-size:13px;font-weight:400;line-height:1.75;color:#656565;margin:10px 0 0}
+.fn-clip-dialog .clip-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding-bottom:14px}
+.fn-clip-dialog .clip-intro strong{font-size:17px}
+.reel-sections{border-bottom:1px solid #e1e1e1}
+.reel-sections section{border-top:1px solid #dedede;padding:13px 0}
+.reel-sections .clip-section,.reel-sections .clip-row,.reel-sections .clip-row>div,.reel-sections .clip-section>div{display:flex;align-items:center;gap:8px}
+.reel-sections .clip-section{justify-content:space-between}
+.reel-sections .clip-section strong{font-size:14px;white-space:nowrap;display:flex;gap:9px;align-items:center}
+.reel-sections .clip-section strong b{font-size:13px;color:var(--red,#cf3120);font-variant-numeric:tabular-nums}
+.reel-sections .clip-section span{font-size:12px;color:#666;margin-right:auto}
+.reel-sections button{padding:0 10px;height:34px;font-size:13px;gap:5px}
+.reel-sections .clip-section>div button:first-child{background:transparent;border-color:transparent}
+.reel-sections .clip-row{gap:15px;margin-top:12px}
+.reel-sections .clip-row>div{gap:3px}
+.reel-sections .clip-row button{padding:0;width:31px;height:30px;border:0;background:#f4f4f4}
+.reel-sections .clip-row .clip-thumb{width:122px;height:72px;overflow:hidden;border:1px solid #e5e5e5}
+.reel-sections .clip-thumb img{width:100%;height:100%;object-fit:contain}
+@media(min-width:821px) and (max-width:1270px),(max-width:434px){
+ .fn-work .topbar .take-proof{padding:0;width:28px;min-width:25px}
+ .fn-work .topbar .take-proof span{display:none}
+}
+@media(max-width:565px){
+ .fn-clip-dialog .dialogbody{padding:12px 14px}
+ .reel-sections .clip-section strong{gap:4px;font-size:13px}
+ .reel-sections .clip-section,.reel-sections .clip-section>div{gap:4px}
+ .reel-sections .clip-section button{font-size:12px;padding:0 6px}
+ .reel-sections .clip-row{display:grid;grid-template-columns:104px auto;gap:6px}
+ .reel-sections .clip-row .clip-thumb{width:100px;height:63px}
+ .reel-sections .clip-row .clip-caption{grid-column:span 2;grid-row:2}
+ .reel-sections .clip-row>div{justify-content:flex-end;gap:7px}
+ .fn-clip-dialog .dialogfoot{gap:6px;padding:12px;flex-wrap:wrap}
+ .fn-clip-dialog .dialogfoot button{font-size:13px;padding:0 10px}
+ .fn-work .morefiles button{font-size:13px;gap:5px;flex:1 1 43%;min-width:0;padding:0 5px}
+ .fn-work .morefiles button svg:nth-child(2){display:none}
+}
+@media(max-width:382px){
+ .fn-work .topbar-actions{gap:4px}
+ .fn-work .topbar .view-btn{padding:0 5px;font-size:11px}
+ .fn-work .desktop.topbar{padding:7px 6px;column-gap:4px}
+ .fn-work .brand-group .brand-logo{font-size:14px;letter-spacing:-.7px}
+ .fn-work .topbar .take-proof{min-width:23px;width:23px}
+ .fn-work .topbar .btn-primary{padding:0 8px;font-size:12px}
+ .reel-sections .clip-section span{display:none}
+ .fn-clip-dialog .dialogfoot button svg{display:none}
+}

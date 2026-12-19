@@ -1,0 +1,24 @@
+.toolbox .seg{width:100%;margin-bottom:20px}
+.toolbox .seg button{flex:1;padding:0 10px}
+.tool-content{display:grid;gap:15px;min-width:0}
+.tool-content .actions{flex-wrap:wrap}
+.color-art{height:170px;display:grid;place-items:center;background:var(--wash);padding:11px;border-radius:6px}
+.color-art svg{width:100%;height:100%;min-height:0}
+.color-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-size:13px}
+.color-grid input{padding:1px;width:100%;height:46px;cursor:pointer;margin:4px 0}
+.route-rows{display:grid;gap:1px}
+.route-rows>div{display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--line);font-size:14px;min-height:41px;padding:4px 0}
+.route-rows>div>b{min-width:34px;color:var(--accent)}
+.route-rows>div>span{flex:1;overflow-wrap:anywhere}
+.route-rows .muted{margin-top:15px}
+.source-pick{background:#f6f5f1;display:grid;align-content:start;min-width:0;font-size:14px;gap:9px;padding:12px;border-radius:8px}
+.source-pick img{display:block;width:100%;height:112px;object-fit:contain}
+.source-pick button{font-size:13px;min-height:36px;padding:0 9px}
+.source-pick .simplecheck{font-size:13px}
+.source-pick .actions{gap:4px}
+.block-row{background:#faf9f7;padding:15px;border-radius:6px;border:1px solid var(--line)}
+.block-row .space{margin-bottom:10px}
+.art-more summary{cursor:pointer;color:var(--dim);font-size:14px;margin-bottom:12px}
+.art-more summary:hover{color:var(--ink)}
+.board .plan-actions{flex-wrap:wrap}
+@media(max-width:680px){.board .plan-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.plan-actions button{width:100%}.tool-content .source-pick{padding:10px}.tool-content .source-pick button{font-size:12px;padding:0 6px}.tool-content .source-pick button.icon{width:27px}.toolbox .seg button{font-size:13px;padding:0 5px}}

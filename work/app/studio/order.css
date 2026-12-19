@@ -1,0 +1,36 @@
+.museum .work-nav{display:flex;align-items:center;gap:8px;margin:-8px 0 22px;flex-wrap:wrap}
+.museum .work-nav strong{padding-right:14px;color:var(--tone)}
+.work-nav button{background:transparent;padding:0 12px;color:#43463e}
+.work-nav button:hover{background:#e8e7e1}
+.work-section{padding:42px 0;border-bottom:1px solid #d6d5cd}
+.work-section .work-head,.work-section .work-actions,.work-section .work-numbers,.work-states button{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.work-section .work-head h2{font-size:clamp(23px,2.4vw,36px);color:var(--tone);font-weight:760;letter-spacing:-.03em}
+.work-section .work-copy{font-size:15px;line-height:1.9;margin:15px 0 24px;color:#52534d;max-width:85ch;overflow-wrap:anywhere}
+.work-doc{padding:9px 16px;border:1px solid #d5d4ce;border-radius:4px;text-decoration:none;color:var(--tone);display:inline-flex;align-items:center;background:white;font-size:14px}
+.work-doc:last-child{background:var(--tone);border-color:var(--tone);color:var(--sheet)}
+.work-layout{display:grid;grid-template-columns:1.38fr minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,82px)}
+.work-layout img{width:100%;display:block}
+.work-info{display:grid;gap:14px}
+.work-info b{font-size:18px;color:var(--tone)}
+.work-info p{margin-bottom:13px;font-size:15px;line-height:1.75;color:#50534b;overflow-wrap:anywhere}
+.work-section .work-numbers{justify-content:flex-start;background:var(--tone);color:var(--sheet);padding:24px 32px;gap:22px 10%;border-radius:4px}
+.work-numbers div{display:grid;gap:7px}.work-numbers span{font-size:14px}
+.work-numbers strong{font-size:clamp(23px,2.05vw,32px);line-height:1.2;font-variant-numeric:tabular-nums}
+.work-total{display:block;color:var(--tone);margin:18px 0}
+.work-table{width:100%;overflow:auto}
+.work-table table{border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap}
+.work-table :is(td,th){border-bottom:1px solid #e1dfda;padding:13px 10px}
+.work-table :is(td,th):nth-child(-n+2){text-align:left}
+.work-states{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.work-states button{border-bottom:1px solid #d5d4ce;padding:16px 0;white-space:normal;text-align:left;background:transparent;border-radius:0}
+.work-states button div{display:grid;gap:6px;flex:1}
+.work-states small,.work-art small{color:#71716b}
+.work-states .progress-done{color:#1d6b49}
+.work-states .progress-wrong{color:#b03821}
+.work-states .progress-pending{color:#8f6313}
+.work-art{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.work-art button{display:flex;flex-direction:column;align-items:stretch;white-space:normal;gap:7px;padding:0;background:transparent;text-align:left}
+.work-art img{background:#ebe9e1;display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;padding:15px}
+.work-states button:hover,.work-art button:hover img{background:#e1dfd7}
+@media(max-width:850px){.work-layout,.work-states{grid-template-columns:1fr}.work-art{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.work-nav button{padding:0 5px;min-height:36px;font-size:14px}.museum .work-nav{gap:4px;margin:0 0 12px}.museum .work-nav strong{font-size:13px;padding:0 4px 0 0}.work-section{padding:25px 0}.work-section .work-actions{justify-content:flex-start;gap:6px}.work-doc{font-size:13px;padding:9px 11px}.work-section .work-numbers{padding:17px}.work-numbers strong{font-size:21px}.work-art{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.work-art button{font-size:13px}.work-info p,.work-section .work-copy{font-size:14px}}
